@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PathCode — Intelligent DSA Learning Platform</title>
+    <meta name="description" content="PathCode: A clean, modern, and responsive DSA practice platform." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23154D71' d='M8 12h48v8H8zM8 28h32v8H8zM8 44h48v8H8z'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#/home" class="brand">
+          <span class="brand-mark" aria-hidden="true">⟂</span>
+          <span class="brand-name">PathCode</span>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav class="nav" role="navigation">
+          <a href="#/home" class="nav-link" data-route="/home">Home</a>
+          <a href="#/problems" class="nav-link" data-route="/problems">Problem List</a>
+          <a href="#/about" class="nav-link" data-route="/about">About</a>
+          <a href="#/future" class="nav-link" data-route="/future">Future Features</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <!-- Home Page -->
+      <section id="home" class="route-section is-active" aria-labelledby="home-title">
+        <div class="container">
+          <div class="hero">
+            <div class="hero-text">
+              <h1 id="home-title" class="accent-underline">Welcome to PathCode</h1>
+              <p class="lead">An intelligent DSA learning platform inspired by the best — and designed to help you grow faster with focus.</p>
+              <div class="hero-cta">
+                <a href="#/problems" class="btn btn-primary" id="start-solving">Start Solving</a>
+                <a href="#/about" class="btn btn-secondary">Learn More</a>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="art-ring"></div>
+              <div class="art-node a"></div>
+              <div class="art-node b"></div>
+              <div class="art-node c"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problem List Page -->
+      <section id="problems" class="route-section" aria-labelledby="problems-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="problems-title" class="accent-underline">Problem List</h2>
+            <div class="list-actions">
+              <input id="search" type="search" class="input" placeholder="Search problems..." aria-label="Search problems" />
+              <select id="filter-difficulty" class="input" aria-label="Filter by difficulty">
+                <option value="">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+              <select id="filter-status" class="input" aria-label="Filter by status">
+                <option value="">All Statuses</option>
+                <option value="Unsolved">Unsolved</option>
+                <option value="Attempted">Attempted</option>
+                <option value="Solved">Solved</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table" aria-describedby="problems-title">
+              <thead>
+                <tr>
+                  <th scope="col">Title</th>
+                  <th scope="col">Difficulty</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="problems-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problem Details Page -->
+      <section id="problem-details" class="route-section" aria-labelledby="details-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="details-title" class="accent-underline">Problem Details</h2>
+          </div>
+          <article class="card" id="details-card">
+            <header class="card-header">
+              <h3 id="details-name">—</h3>
+              <div class="meta">
+                <span id="details-difficulty" class="badge">—</span>
+                <span id="details-status" class="status">—</span>
+              </div>
+            </header>
+            <div class="card-body">
+              <p id="details-description">Select a problem to view its details.</p>
+            </div>
+            <footer class="card-footer">
+              <a id="solve-now" class="btn btn-primary" href="#/editor">Solve Now</a>
+              <a class="btn btn-ghost" href="#/problems">Back to List</a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Code Editor Page -->
+      <section id="editor" class="route-section" aria-labelledby="editor-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="editor-title" class="accent-underline">Code Editor</h2>
+            <div class="editor-problem-meta">
+              <span id="editor-problem-name">—</span>
+              <span id="editor-problem-difficulty" class="badge">—</span>
+            </div>
+          </div>
+
+          <div class="editor-layout">
+            <div class="editor-pane">
+              <div class="editor-toolbar">
+                <div class="editor-actions-left">
+                  <button id="run-code" class="btn btn-secondary">Run</button>
+                  <button id="submit-code" class="btn btn-primary">Submit</button>
+                </div>
+                <div class="editor-actions-right">
+                  <select id="language" class="input">
+                    <option>JavaScript</option>
+                  </select>
+                </div>
+              </div>
+              <textarea id="code" class="code-area" spellcheck="false" aria-label="Code editor" placeholder="// Write your solution here...
+function solve(input) {
+  // TODO: implement
+  return '';
+}"></textarea>
+            </div>
+            <aside class="io-pane">
+              <div class="card small">
+                <header class="card-header"><h4>Input</h4></header>
+                <div class="card-body">
+                  <textarea id="stdin" class="io-area" placeholder="Enter custom input..."></textarea>
+                </div>
+              </div>
+              <div class="card small">
+                <header class="card-header"><h4>Output</h4></header>
+                <div class="card-body">
+                  <pre id="stdout" class="output">—</pre>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Page -->
+      <section id="about" class="route-section" aria-labelledby="about-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="about-title" class="accent-underline">About PathCode</h2>
+          </div>
+          <div class="grid two">
+            <div class="card">
+              <div class="card-body">
+                <p>
+                  PathCode is an intelligent DSA learning platform focused on clarity, quality, and learner growth.
+                  Our mission is to make algorithmic practice approachable and effective with a clean, distraction-free interface.
+                </p>
+                <p>
+                  This frontend is framework-free and designed for extensibility. As features grow, the modular structure will help you iterate quickly.
+                </p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <h4>Design Principles</h4>
+                <ul class="checklist">
+                  <li>Focus on learning flow</li>
+                  <li>Accessible and responsive UI</li>
+                  <li>Clear hierarchy and typography</li>
+                  <li>Delightful micro-interactions</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Future Features Page -->
+      <section id="future" class="route-section" aria-labelledby="future-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="future-title" class="accent-underline">Future Features</h2>
+          </div>
+          <div class="grid three">
+            <div class="card">
+              <header class="card-header"><h3>AI/ML-powered recommendations</h3></header>
+              <div class="card-body">
+                <p>
+                  Personalized problem recommendations that adapt to your strengths and weaknesses to maximize learning efficiency.
+                </p>
+              </div>
+            </div>
+            <div class="card">
+              <header class="card-header"><h3>Full code editor with language support</h3></header>
+              <div class="card-body">
+                <p>
+                  Integrated, feature-rich editor with syntax highlighting, multiple language runtimes, and quick templates to boost productivity.
+                </p>
+              </div>
+            </div>
+            <div class="card">
+              <header class="card-header"><h3>Chatbot assistant</h3></header>
+              <div class="card-body">
+                <p>
+                  Instant hints, guided learning, and contextual explanations to help you overcome roadblocks without spoiling the challenge.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="year"></span> PathCode</span>
+        <a class="footer-link" href="#/about">About</a>
+      </div>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" class="toast" hidden>Coming soon</div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
